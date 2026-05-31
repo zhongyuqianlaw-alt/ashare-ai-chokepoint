@@ -1,0 +1,400 @@
+================================================================================================
+H1 v3 验证: 181 只 × 5 layer 全量 vs hs300 基准 (Jensen 5-Layer Cake)
+================================================================================================
+importance=5 事件数: 18
+标的总数: 181  (每代码取 primary segment, 跨层去重)
+  1_energy            22 只
+  2_chips             37 只
+  3_infrastructure    57 只
+  4_models            11 只
+  5_applications      54 只
+明细行数: 8984
+
+------------------------------------------------------------------------------------------------
+Part A: 全样本 hs300 超额 (所有 layer 合并, 各 hold)
+------------------------------------------------------------------------------------------------
+hold    n       excess%     win%      t         p         
+5       3057    1.988       52.54     11.98     0.0000    
+10      3056    3.664       56.35     14.48     0.0000    
+20      2871    7.226       60.82     20.68     0.0000    
+
+------------------------------------------------------------------------------------------------
+Part B: 按 layer 的 hs300 超额 (核心 — 回答 a/b)
+------------------------------------------------------------------------------------------------
+layer             hold    n       excess%     win%      t         p         flag  
+1_energy          5       374     0.128       47.33     0.41      0.6819        NEW
+1_energy          10      374     1.203       51.87     2.66      0.0079    *** NEW
+1_energy          20      352     1.962       51.99     3.14      0.0017    *** NEW
+
+2_chips           5       626     1.684       51.44     4.93      0.0000    *** OLD
+2_chips           10      626     3.403       57.99     6.47      0.0000    *** OLD
+2_chips           20      585     7.617       65.13     10.20     0.0000    *** OLD
+
+3_infrastructure  5       960     1.931       53.02     6.16      0.0000    *** OLD
+3_infrastructure  10      960     3.824       56.35     7.75      0.0000    *** OLD
+3_infrastructure  20      902     8.591       61.97     12.75     0.0000    *** OLD
+
+4_models          5       187     3.405       51.87     4.07      0.0000    *** NEW
+4_models          10      187     5.490       53.48     4.38      0.0000    *** NEW
+4_models          20      176     7.996       55.11     4.79      0.0000    *** NEW
+
+5_applications    5       910     2.731       55.05     8.73      0.0000    *** NEW
+5_applications    10      909     4.312       57.65     9.27      0.0000    *** NEW
+5_applications    20      856     7.528       61.45     11.74     0.0000    *** NEW
+
+------------------------------------------------------------------------------------------------
+Part C: 按 layer × CS 的 hs300 超额 (回答 d — CS 单调性)
+------------------------------------------------------------------------------------------------
+layer             CS   hold    n       excess%     win%      t         p         
+1_energy          5    5       119     0.178       47.90     0.31      0.7600    
+1_energy          5    10      119     0.495       53.78     0.67      0.5040    
+1_energy          5    20      112     0.993       48.21     1.01      0.3141    
+1_energy          4    5       170     0.008       47.65     0.02      0.9868    
+1_energy          4    10      170     1.792       52.35     2.38      0.0171    
+1_energy          4    20      160     1.879       50.00     2.01      0.0446    
+1_energy          3    5       85      0.300       45.88     0.48      0.6347    
+1_energy          3    10      85      1.016       48.24     1.27      0.2035    
+1_energy          3    20      80      3.487       61.25     2.36      0.0180    
+
+2_chips           5    5       155     2.743       47.74     3.10      0.0019    
+2_chips           5    10      155     5.162       60.65     3.66      0.0003    
+2_chips           5    20      146     10.555      65.07     5.17      0.0000    
+2_chips           4    5       219     1.496       53.88     2.73      0.0064    
+2_chips           4    10      219     2.859       58.45     3.79      0.0002    
+2_chips           4    20      205     7.266       68.78     6.47      0.0000    
+2_chips           3    5       252     1.195       51.59     2.71      0.0068    
+2_chips           3    10      252     2.792       55.95     3.88      0.0001    
+2_chips           3    20      234     6.092       61.97     6.53      0.0000    
+
+3_infrastructure  5    5       137     3.270       58.39     3.39      0.0007    
+3_infrastructure  5    10      137     5.321       62.77     4.15      0.0000    
+3_infrastructure  5    20      128     13.981      70.31     6.51      0.0000    
+3_infrastructure  4    5       238     2.322       55.46     4.14      0.0000    
+3_infrastructure  4    10      238     4.349       58.82     4.90      0.0000    
+3_infrastructure  4    20      224     8.515       62.05     6.45      0.0000    
+3_infrastructure  3    5       585     1.459       50.77     3.63      0.0003    
+3_infrastructure  3    10      585     3.259       53.85     4.95      0.0000    
+3_infrastructure  3    20      550     7.367       60.00     9.00      0.0000    
+
+4_models          5    5       34      1.069       44.12     0.72      0.4735    
+4_models          5    10      34      2.801       55.88     1.19      0.2343    
+4_models          5    20      32      2.401       56.25     1.08      0.2793    
+4_models          4    5       85      3.711       54.12     2.94      0.0032    
+4_models          4    10      85      4.986       50.59     2.91      0.0036    
+4_models          4    20      80      6.580       52.50     2.99      0.0028    
+4_models          3    5       68      4.191       52.94     2.78      0.0054    
+4_models          3    10      68      7.464       55.88     3.06      0.0022    
+4_models          3    20      64      12.565      57.81     3.65      0.0003    
+
+5_applications    5    5       18      2.701       50.00     1.31      0.1898    
+5_applications    5    10      18      3.861       50.00     1.23      0.2190    
+5_applications    5    20      17      10.504      64.71     2.18      0.0294    
+5_applications    4    5       17      3.695       47.06     1.29      0.1981    
+5_applications    4    10      17      6.402       70.59     1.69      0.0917    
+5_applications    4    20      16      8.604       50.00     1.49      0.1352    
+5_applications    3    5       875     2.713       55.31     8.53      0.0000    
+5_applications    3    10      874     4.281       57.55     9.03      0.0000    
+5_applications    3    20      823     7.446       61.60     11.45     0.0000    
+
+------------------------------------------------------------------------------------------------
+Part D: 按 segment 的 hs300 超额 (20d, 回答 c — 最强 segment)
+------------------------------------------------------------------------------------------------
+layer             segment                     n     excess%     win%      t       p         
+3_infrastructure  idc_operation               16    26.360      56.25     2.24    0.0249    
+3_infrastructure  cpo_silicon_photonics       142   14.868      71.13     7.57    0.0000    
+2_chips           domestic_compute_ascend     159   13.650      66.67     6.55    0.0000    
+5_applications    aigc_media                  16    13.154      62.50     2.29    0.0219    
+3_infrastructure  aic_compute_rental          64    12.854      57.81     3.92    0.0001    
+3_infrastructure  aidc_operation              80    10.343      61.25     3.82    0.0001    
+4_models          vision_multimodal           48    10.303      60.42     3.45    0.0006    
+5_applications    ai_fin_office_saas          48    10.067      56.25     2.85    0.0043    
+5_applications    ai_healthcare               112   9.836       61.61     4.70    0.0000    
+3_infrastructure  ai_server_oem               64    9.463       65.62     4.61    0.0000    
+5_applications    humanoid_robotics           152   9.153       64.47     5.64    0.0000    
+5_applications    ai_legal_govsaas            30    9.136       63.33     2.61    0.0090    
+4_models          training_data               48    7.767       50.00     1.98    0.0474    
+2_chips           wafer_foundry               44    7.442       54.55     2.28    0.0225    
+2_chips           semi_equipment              81    7.248       69.14     5.25    0.0000    
+5_applications    edge_ai_devices             162   7.064       68.52     5.16    0.0000    
+5_applications    ai_drug_discovery           64    6.808       64.06     3.05    0.0023    
+4_models          llm_platform                80    6.750       55.00     3.06    0.0022    
+3_infrastructure  pcb_ccl_substrate           136   6.634       61.76     5.13    0.0000    
+3_infrastructure  liquid_cooling              144   6.568       57.64     4.42    0.0000    
+5_applications    industrial_ai_cv            96    6.306       57.29     3.88    0.0001    
+2_chips           hbm_advanced_packaging      157   6.068       64.97     6.02    0.0000    
+5_applications    ai_education                32    5.934       50.00     1.58    0.1139    
+3_infrastructure  network_switch              48    5.426       60.42     2.25    0.0246    
+5_applications    ai_marketing                48    5.038       47.92     1.97    0.0489    
+5_applications    autonomous_driving          64    4.688       60.94     2.73    0.0063    
+3_infrastructure  datacenter_power            160   4.345       59.38     3.62    0.0003    
+2_chips           semi_materials              62    4.157       69.35     3.33    0.0009    
+1_energy          nuclear_baseload            48    4.128       54.17     2.01    0.0440    
+3_infrastructure  fiber_cable                 48    3.257       62.50     1.76    0.0780    
+1_energy          gas_turbine                 48    2.731       60.42     1.80    0.0722    
+1_energy          datacenter_distribution     48    2.491       50.00     1.48    0.1387    
+2_chips           eda                         50    2.121       62.00     1.41    0.1593    
+5_applications    ai_smart_terminal           32    2.076       56.25     1.58    0.1135    
+2_chips           sic_3rd_gen                 32    1.709       59.38     0.99    0.3217    
+1_energy          energy_storage_ups          80    1.482       51.25     1.25    0.2119    
+1_energy          uhv_grid                    128   0.964       49.22     0.92    0.3595    
+
+------------------------------------------------------------------------------------------------
+Part E: segment × CS × hold hs300 超额 (全明细)
+------------------------------------------------------------------------------------------------
+layer           segment                 CS  hold  n    excess%    win%     p        
+1_energy        datacenter_distribution 4   5     34   0.394      50.00    0.7529   
+1_energy        datacenter_distribution 4   10    34   3.868      67.65    0.0164   
+1_energy        datacenter_distribution 4   20    32   4.881      53.12    0.0275   
+1_energy        datacenter_distribution 3   5     17   -0.945     47.06    0.3321   
+1_energy        datacenter_distribution 3   10    17   -0.708     41.18    0.4925   
+1_energy        datacenter_distribution 3   20    16   -2.289     43.75    0.2563   
+1_energy        energy_storage_ups      5   5     17   0.514      29.41    0.7970   
+1_energy        energy_storage_ups      5   10    17   0.614      64.71    0.7351   
+1_energy        energy_storage_ups      5   20    16   1.618      37.50    0.5863   
+1_energy        energy_storage_ups      4   5     51   -0.363     41.18    0.6756   
+1_energy        energy_storage_ups      4   10    51   1.499      56.86    0.1845   
+1_energy        energy_storage_ups      4   20    48   1.016      52.08    0.5060   
+1_energy        energy_storage_ups      3   5     17   -0.736     52.94    0.6968   
+1_energy        energy_storage_ups      3   10    17   3.321      64.71    0.1837   
+1_energy        energy_storage_ups      3   20    16   2.744      62.50    0.2697   
+1_energy        gas_turbine             5   5     17   -1.078     47.06    0.3139   
+1_energy        gas_turbine             5   10    17   -0.158     47.06    0.9023   
+1_energy        gas_turbine             5   20    16   -1.942     43.75    0.1870   
+1_energy        gas_turbine             4   5     17   1.969      58.82    0.1568   
+1_energy        gas_turbine             4   10    17   2.383      52.94    0.2774   
+1_energy        gas_turbine             4   20    16   3.235      68.75    0.1493   
+1_energy        gas_turbine             3   5     17   -0.105     23.53    0.9460   
+1_energy        gas_turbine             3   10    17   0.276      47.06    0.8805   
+1_energy        gas_turbine             3   20    16   6.899      68.75    0.0451   
+1_energy        nuclear_baseload        5   5     34   1.652      58.82    0.1940   
+1_energy        nuclear_baseload        5   10    34   1.099      50.00    0.4097   
+1_energy        nuclear_baseload        5   20    32   2.159      43.75    0.2521   
+1_energy        nuclear_baseload        3   5     17   3.567      70.59    0.0117   
+1_energy        nuclear_baseload        3   10    17   0.956      52.94    0.4956   
+1_energy        nuclear_baseload        3   20    16   8.065      75.00    0.0944   
+1_energy        uhv_grid                5   5     51   -0.498     47.06    0.5088   
+1_energy        uhv_grid                5   10    51   0.270      54.90    0.8361   
+1_energy        uhv_grid                5   20    48   0.985      56.25    0.5368   
+1_energy        uhv_grid                4   5     68   -0.398     48.53    0.5229   
+1_energy        uhv_grid                4   10    68   0.826      41.18    0.5459   
+1_energy        uhv_grid                4   20    64   0.686      42.19    0.6707   
+1_energy        uhv_grid                3   5     17   -0.281     35.29    0.7338   
+1_energy        uhv_grid                3   10    17   1.234      35.29    0.5131   
+1_energy        uhv_grid                3   20    16   2.017      56.25    0.4563   
+2_chips         domestic_compute_ascend 5   5     34   9.870      61.76    0.0027   
+2_chips         domestic_compute_ascend 5   10    34   18.546     73.53    0.0004   
+2_chips         domestic_compute_ascend 5   20    32   27.334     65.62    0.0001   
+2_chips         domestic_compute_ascend 4   5     50   3.868      62.00    0.0103   
+2_chips         domestic_compute_ascend 4   10    50   6.105      70.00    0.0078   
+2_chips         domestic_compute_ascend 4   20    46   12.678     67.39    0.0008   
+2_chips         domestic_compute_ascend 3   5     85   2.553      62.35    0.0013   
+2_chips         domestic_compute_ascend 3   10    85   4.418      60.00    0.0004   
+2_chips         domestic_compute_ascend 3   20    81   8.796      66.67    0.0000   
+2_chips         eda                     5   5     35   0.626      45.71    0.5149   
+2_chips         eda                     5   10    35   0.445      62.86    0.7385   
+2_chips         eda                     5   20    33   1.418      57.58    0.4767   
+2_chips         eda                     4   5     18   1.755      61.11    0.2596   
+2_chips         eda                     4   10    18   1.219      72.22    0.5131   
+2_chips         eda                     4   20    17   3.487      70.59    0.1140   
+2_chips         hbm_advanced_packaging  5   5     17   0.869      47.06    0.6681   
+2_chips         hbm_advanced_packaging  5   10    17   4.174      64.71    0.2082   
+2_chips         hbm_advanced_packaging  5   20    16   9.146      62.50    0.0308   
+2_chips         hbm_advanced_packaging  4   5     34   0.855      52.94    0.4552   
+2_chips         hbm_advanced_packaging  4   10    34   1.897      50.00    0.2316   
+2_chips         hbm_advanced_packaging  4   20    32   5.602      75.00    0.0008   
+2_chips         hbm_advanced_packaging  3   5     117  0.374      47.86    0.5458   
+2_chips         hbm_advanced_packaging  3   10    117  2.442      57.26    0.0237   
+2_chips         hbm_advanced_packaging  3   20    109  5.753      62.39    0.0000   
+2_chips         semi_equipment          5   5     35   1.211      42.86    0.1719   
+2_chips         semi_equipment          5   10    35   2.411      57.14    0.0489   
+2_chips         semi_equipment          5   20    33   7.873      75.76    0.0002   
+2_chips         semi_equipment          4   5     51   1.010      49.02    0.4579   
+2_chips         semi_equipment          4   10    51   2.184      52.94    0.0910   
+2_chips         semi_equipment          4   20    48   6.819      64.58    0.0002   
+2_chips         semi_materials          5   5     17   0.742      52.94    0.6862   
+2_chips         semi_materials          5   10    17   0.711      58.82    0.7531   
+2_chips         semi_materials          5   20    16   5.056      75.00    0.0137   
+2_chips         semi_materials          4   5     34   0.439      50.00    0.5637   
+2_chips         semi_materials          4   10    34   1.191      55.88    0.2623   
+2_chips         semi_materials          4   20    32   4.425      81.25    0.0003   
+2_chips         semi_materials          3   5     18   0.258      33.33    0.8158   
+2_chips         semi_materials          3   10    18   1.156      44.44    0.5815   
+2_chips         semi_materials          3   20    14   2.516      35.71    0.5557   
+2_chips         sic_3rd_gen             4   5     17   -0.946     41.18    0.4029   
+2_chips         sic_3rd_gen             4   10    17   -0.786     41.18    0.6814   
+2_chips         sic_3rd_gen             4   20    16   3.028      50.00    0.3086   
+2_chips         sic_3rd_gen             3   5     17   0.055      52.94    0.9632   
+2_chips         sic_3rd_gen             3   10    17   -0.404     52.94    0.8368   
+2_chips         sic_3rd_gen             3   20    16   0.390      68.75    0.8278   
+2_chips         wafer_foundry           5   5     17   -0.127     29.41    0.8900   
+2_chips         wafer_foundry           5   10    17   -0.791     35.29    0.4663   
+2_chips         wafer_foundry           5   20    16   8.285      50.00    0.2240   
+2_chips         wafer_foundry           4   5     15   1.547      60.00    0.2681   
+2_chips         wafer_foundry           4   10    15   6.404      66.67    0.0800   
+2_chips         wafer_foundry           4   20    14   10.740     64.29    0.0427   
+2_chips         wafer_foundry           3   5     15   2.334      40.00    0.4007   
+2_chips         wafer_foundry           3   10    15   1.896      40.00    0.6104   
+2_chips         wafer_foundry           3   20    14   3.180      50.00    0.4653   
+3_infrastructureai_server_oem           5   5     17   5.247      58.82    0.1198   
+3_infrastructureai_server_oem           5   10    17   7.575      58.82    0.0737   
+3_infrastructureai_server_oem           5   20    16   13.133     75.00    0.0202   
+3_infrastructureai_server_oem           4   5     34   3.504      67.65    0.0030   
+3_infrastructureai_server_oem           4   10    34   6.078      58.82    0.0018   
+3_infrastructureai_server_oem           4   20    32   7.447      59.38    0.0014   
+3_infrastructureai_server_oem           3   5     17   2.745      64.71    0.1957   
+3_infrastructureai_server_oem           3   10    17   6.574      58.82    0.0811   
+3_infrastructureai_server_oem           3   20    16   9.825      68.75    0.0105   
+3_infrastructureaic_compute_rental      4   5     34   3.670      58.82    0.0339   
+3_infrastructureaic_compute_rental      4   10    34   7.254      52.94    0.0414   
+3_infrastructureaic_compute_rental      4   20    32   9.162      56.25    0.0071   
+3_infrastructureaic_compute_rental      3   5     34   7.102      64.71    0.0016   
+3_infrastructureaic_compute_rental      3   10    34   11.286     67.65    0.0010   
+3_infrastructureaic_compute_rental      3   20    32   16.546     59.38    0.0031   
+3_infrastructureaidc_operation          5   5     17   1.892      41.18    0.5748   
+3_infrastructureaidc_operation          5   10    17   0.467      41.18    0.8969   
+3_infrastructureaidc_operation          5   20    16   7.227      62.50    0.1049   
+3_infrastructureaidc_operation          4   5     51   2.381      54.90    0.0433   
+3_infrastructureaidc_operation          4   10    51   4.613      56.86    0.0313   
+3_infrastructureaidc_operation          4   20    48   9.673      62.50    0.0073   
+3_infrastructureaidc_operation          3   5     17   1.812      58.82    0.3873   
+3_infrastructureaidc_operation          3   10    17   2.275      58.82    0.3611   
+3_infrastructureaidc_operation          3   20    16   15.467     56.25    0.0270   
+3_infrastructurecpo_silicon_photonics   5   5     35   2.679      62.86    0.0588   
+3_infrastructurecpo_silicon_photonics   5   10    35   6.941      68.57    0.0065   
+3_infrastructurecpo_silicon_photonics   5   20    32   21.363     71.88    0.0000   
+3_infrastructurecpo_silicon_photonics   4   5     34   4.019      58.82    0.0679   
+3_infrastructurecpo_silicon_photonics   4   10    34   5.448      64.71    0.0185   
+3_infrastructurecpo_silicon_photonics   4   20    32   16.039     71.88    0.0002   
+3_infrastructurecpo_silicon_photonics   3   5     83   2.058      56.63    0.0535   
+3_infrastructurecpo_silicon_photonics   3   10    83   4.469      60.24    0.0036   
+3_infrastructurecpo_silicon_photonics   3   20    78   11.723     70.51    0.0000   
+3_infrastructuredatacenter_power        4   5     17   -1.066     47.06    0.4630   
+3_infrastructuredatacenter_power        4   10    17   -1.202     41.18    0.6280   
+3_infrastructuredatacenter_power        4   20    16   4.058      50.00    0.3417   
+3_infrastructuredatacenter_power        3   5     153  0.763      47.71    0.2195   
+3_infrastructuredatacenter_power        3   10    153  1.574      49.02    0.0932   
+3_infrastructuredatacenter_power        3   20    144  4.377      60.42    0.0005   
+3_infrastructurefiber_cable             5   5     17   2.044      58.82    0.4649   
+3_infrastructurefiber_cable             5   10    17   1.017      64.71    0.7295   
+3_infrastructurefiber_cable             5   20    16   4.829      68.75    0.2522   
+3_infrastructurefiber_cable             4   5     34   0.406      47.06    0.6463   
+3_infrastructurefiber_cable             4   10    34   0.530      61.76    0.6061   
+3_infrastructurefiber_cable             4   20    32   2.471      59.38    0.1806   
+3_infrastructureidc_operation           3   5     17   12.497     58.82    0.0974   
+3_infrastructureidc_operation           3   10    17   25.995     52.94    0.0670   
+3_infrastructureidc_operation           3   20    16   26.360     56.25    0.0249   
+3_infrastructureliquid_cooling          5   5     34   3.618      58.82    0.0785   
+3_infrastructureliquid_cooling          5   10    34   7.092      67.65    0.0106   
+3_infrastructureliquid_cooling          5   20    32   14.003     71.88    0.0016   
+3_infrastructureliquid_cooling          3   5     119  0.508      47.90    0.4219   
+3_infrastructureliquid_cooling          3   10    119  2.113      50.42    0.0308   
+3_infrastructureliquid_cooling          3   20    112  4.444      53.57    0.0013   
+3_infrastructurenetwork_switch          4   5     34   1.618      50.00    0.2092   
+3_infrastructurenetwork_switch          4   10    34   4.813      67.65    0.0105   
+3_infrastructurenetwork_switch          4   20    32   7.951      68.75    0.0195   
+3_infrastructurenetwork_switch          3   5     17   1.004      52.94    0.3922   
+3_infrastructurenetwork_switch          3   10    17   0.078      41.18    0.9644   
+3_infrastructurenetwork_switch          3   20    16   0.377      43.75    0.8556   
+3_infrastructurepcb_ccl_substrate       5   5     17   4.418      64.71    0.0778   
+3_infrastructurepcb_ccl_substrate       5   10    17   5.346      64.71    0.0752   
+3_infrastructurepcb_ccl_substrate       5   20    16   15.931     68.75    0.0042   
+3_infrastructurepcb_ccl_substrate       3   5     128  -0.337     45.31    0.5416   
+3_infrastructurepcb_ccl_substrate       3   10    128  0.516      55.47    0.5306   
+3_infrastructurepcb_ccl_substrate       3   20    120  5.394      60.83    0.0000   
+4_models        llm_platform            5   5     17   1.185      47.06    0.3821   
+4_models        llm_platform            5   10    17   2.539      52.94    0.2641   
+4_models        llm_platform            5   20    16   3.174      56.25    0.1948   
+4_models        llm_platform            4   5     51   4.393      54.90    0.0098   
+4_models        llm_platform            4   10    51   6.848      49.02    0.0057   
+4_models        llm_platform            4   20    48   7.938      52.08    0.0165   
+4_models        llm_platform            3   5     17   0.789      41.18    0.7619   
+4_models        llm_platform            3   10    17   1.499      52.94    0.6206   
+4_models        llm_platform            3   20    16   6.762      62.50    0.1116   
+4_models        training_data           5   5     17   0.953      41.18    0.7249   
+4_models        training_data           5   10    17   3.064      58.82    0.4665   
+4_models        training_data           5   20    16   1.627      56.25    0.6667   
+4_models        training_data           4   5     17   1.049      52.94    0.6850   
+4_models        training_data           4   10    17   1.403      47.06    0.6526   
+4_models        training_data           4   20    16   1.263      43.75    0.6967   
+4_models        training_data           3   5     17   7.574      58.82    0.0559   
+4_models        training_data           3   10    17   13.164     47.06    0.0527   
+4_models        training_data           3   20    16   20.412     50.00    0.0449   
+4_models        vision_multimodal       4   5     17   4.327      52.94    0.1097   
+4_models        vision_multimodal       4   10    17   2.983      58.82    0.2900   
+4_models        vision_multimodal       4   20    16   7.822      62.50    0.0227   
+4_models        vision_multimodal       3   5     34   4.200      55.88    0.0229   
+4_models        vision_multimodal       3   10    34   7.596      61.76    0.0146   
+4_models        vision_multimodal       3   20    32   11.544     59.38    0.0054   
+5_applications  ai_drug_discovery       3   5     68   1.042      38.24    0.3671   
+5_applications  ai_drug_discovery       3   10    68   4.511      51.47    0.0151   
+5_applications  ai_drug_discovery       3   20    64   6.808      64.06    0.0023   
+5_applications  ai_education            3   5     34   3.571      67.65    0.0361   
+5_applications  ai_education            3   10    34   4.178      58.82    0.0593   
+5_applications  ai_education            3   20    32   5.934      50.00    0.1139   
+5_applications  ai_fin_office_saas      3   5     51   4.207      58.82    0.0074   
+5_applications  ai_fin_office_saas      3   10    51   7.701      54.90    0.0093   
+5_applications  ai_fin_office_saas      3   20    48   10.067     56.25    0.0043   
+5_applications  ai_healthcare           3   5     119  3.747      54.62    0.0004   
+5_applications  ai_healthcare           3   10    119  6.927      57.98    0.0000   
+5_applications  ai_healthcare           3   20    112  9.836      61.61    0.0000   
+5_applications  ai_legal_govsaas        3   5     32   6.093      59.38    0.0079   
+5_applications  ai_legal_govsaas        3   10    32   6.658      59.38    0.0223   
+5_applications  ai_legal_govsaas        3   20    30   9.136      63.33    0.0090   
+5_applications  ai_marketing            3   5     51   3.062      54.90    0.0472   
+5_applications  ai_marketing            3   10    51   2.819      52.94    0.1694   
+5_applications  ai_marketing            3   20    48   5.038      47.92    0.0489   
+5_applications  ai_smart_terminal       3   5     34   0.840      55.88    0.2356   
+5_applications  ai_smart_terminal       3   10    34   -0.498     47.06    0.6160   
+5_applications  ai_smart_terminal       3   20    32   2.076      56.25    0.1135   
+5_applications  aigc_media              3   5     17   8.544      70.59    0.0784   
+5_applications  aigc_media              3   10    17   14.562     64.71    0.0334   
+5_applications  aigc_media              3   20    16   13.154     62.50    0.0219   
+5_applications  autonomous_driving      3   5     68   2.960      55.88    0.0005   
+5_applications  autonomous_driving      3   10    68   3.929      58.82    0.0012   
+5_applications  autonomous_driving      3   20    64   4.688      60.94    0.0063   
+5_applications  edge_ai_devices         5   5     18   2.701      50.00    0.1898   
+5_applications  edge_ai_devices         5   10    18   3.861      50.00    0.2190   
+5_applications  edge_ai_devices         5   20    17   10.504     64.71    0.0294   
+5_applications  edge_ai_devices         3   5     154  1.915      55.19    0.0013   
+5_applications  edge_ai_devices         3   10    154  2.317      61.04    0.0041   
+5_applications  edge_ai_devices         3   20    145  6.661      68.97    0.0000   
+5_applications  humanoid_robotics       4   5     17   3.695      47.06    0.1981   
+5_applications  humanoid_robotics       4   10    17   6.402      70.59    0.0917   
+5_applications  humanoid_robotics       4   20    16   8.604      50.00    0.1352   
+5_applications  humanoid_robotics       3   5     145  2.343      57.93    0.0008   
+5_applications  humanoid_robotics       3   10    144  4.233      56.94    0.0002   
+5_applications  humanoid_robotics       3   20    136  9.217      66.18    0.0000   
+5_applications  industrial_ai_cv        3   5     102  1.572      53.92    0.0135   
+5_applications  industrial_ai_cv        3   10    102  2.495      60.78    0.0020   
+5_applications  industrial_ai_cv        3   20    96   6.306      57.29    0.0001   
+
+================================================================================================
+Verdict
+================================================================================================
+(a) 各 layer 20d hs300 超额 + p + win:
+  1_energy           excess=   1.96%  p=0.0017  win= 52.0%  n=352  [NEW] -> supported
+  2_chips            excess=   7.62%  p=0.0000  win= 65.1%  n=585  [OLD] -> supported
+  3_infrastructure   excess=   8.59%  p=0.0000  win= 62.0%  n=902  [OLD] -> supported
+  4_models           excess=   8.00%  p=0.0000  win= 55.1%  n=176  [NEW] -> supported
+  5_applications     excess=   7.53%  p=0.0000  win= 61.4%  n=856  [NEW] -> supported
+
+(b) 新增层 (1/4/5) vs 老层 (2/3), 20d:
+  NEW (L1+L4+L5): excess=6.17%  win=58.2%  p=0.0000  n=1384
+  OLD (L2+L3):    excess=8.21%  win=63.2%  p=0.0000  n=1487
+  -> OLD 更强 (差 -2.04pp)
+
+(c) 最强 5 个 segment (20d, n>=10, 按超额排序):
+  3_infrastructure  idc_operation                excess= 26.36%  win= 56.2%  p=0.0249  n=16
+  3_infrastructure  cpo_silicon_photonics        excess= 14.87%  win= 71.1%  p=0.0000  n=142
+  2_chips           domestic_compute_ascend      excess= 13.65%  win= 66.7%  p=0.0000  n=159
+  5_applications    aigc_media                   excess= 13.15%  win= 62.5%  p=0.0219  n=16
+  3_infrastructure  aic_compute_rental           excess= 12.85%  win= 57.8%  p=0.0001  n=64
+
+(d) CS 单调性 (20d, 期望 CS5 >= CS4 >= CS3):
+  1_energy           CS5=0.99%  CS4=1.88%  CS3=3.49%                  -> 破裂
+  2_chips            CS5=10.56%  CS4=7.27%  CS3=6.09%                 -> 单调 OK
+  3_infrastructure   CS5=13.98%  CS4=8.52%  CS3=7.37%                 -> 单调 OK
+  4_models           CS5=2.40%  CS4=6.58%  CS3=12.57%                 -> 破裂
+  5_applications     CS5=10.50%  CS4=8.60%  CS3=7.45%                 -> 单调 OK
+
+  CS 单调性破裂的 layer: ['1_energy', '4_models']

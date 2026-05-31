@@ -1,0 +1,29 @@
+﻿date,title,category,importance,source,mapped_boards
+2023-01-30,ChatGPT月活破亿，A股ChatGPT概念板块成立,llm,5,manual,人工智能|ChatGPT概念|AIGC概念|AI智能体
+2023-02-07,百度宣布文心一言即将发布,llm,4,manual,人工智能|ChatGPT概念|AIGC概念|AI智能体
+2023-03-14,GPT-4发布，支持多模态,multimodal,5,manual,多模态AI|AI眼镜
+2023-03-16,百度文心一言正式发布,llm,5,manual,人工智能|ChatGPT概念|AIGC概念|AI智能体
+2023-04-10,阿里通义千问发布,llm,4,manual,人工智能|ChatGPT概念|AIGC概念|AI智能体
+2023-05-06,科大讯飞星火大模型发布,llm,4,manual,人工智能|ChatGPT概念|AIGC概念|AI智能体
+2023-07-06,Claude 2发布，支持100K上下文,llm,4,manual,人工智能|ChatGPT概念|AIGC概念|AI智能体
+2023-08-31,国内首批8家大模型通过备案,policy,5,manual,人工智能
+2023-11-06,OpenAI DevDay，GPTs和GPT-4 Turbo发布,product,5,manual,AI应用|AI手机|AIPC
+2024-02-15,OpenAI Sora发布，文生视频突破,multimodal,5,manual,多模态AI|AI眼镜
+2024-03-04,Claude 3发布，Opus超越GPT-4,llm,5,manual,人工智能|ChatGPT概念|AIGC概念|AI智能体
+2024-05-13,GPT-4o发布，原生多模态,multimodal,5,manual,多模态AI|AI眼镜
+2024-06-20,Claude 3.5 Sonnet发布,llm,4,manual,人工智能|ChatGPT概念|AIGC概念|AI智能体
+2024-08-06,特斯拉Optimus机器人展示新进展,robotics,4,manual,机器人概念|人形机器人|机器人执行器
+2024-09-12,OpenAI o1推理模型发布,research,5,manual,AI芯片|算力概念
+2024-10-22,Claude Computer Use发布,product,4,manual,AI应用|AI手机|AIPC
+2024-12-05,Google Gemini 2.0发布,llm,4,manual,人工智能|ChatGPT概念|AIGC概念|AI智能体
+2024-12-20,OpenAI o3推理模型发布,research,5,manual,AI芯片|算力概念
+2025-01-20,DeepSeek-R1发布并开源，性能对标o1,open_source,5,manual,DeepSeek概念|智谱AI
+2025-01-27,DeepSeek全球爆火，A股DeepSeek概念板块成立,open_source,5,manual,DeepSeek概念|智谱AI
+2025-02-04,春节后A股开盘，DeepSeek概念板块暴涨14.73%,open_source,5,manual,DeepSeek概念|智谱AI
+2025-03-04,Claude 3.7 Sonnet发布，混合推理,llm,4,manual,人工智能|ChatGPT概念|AIGC概念|AI智能体
+2025-04-14,Claude 4 Opus/Sonnet发布,llm,5,manual,人工智能|ChatGPT概念|AIGC概念|AI智能体
+2025-06-10,Apple WWDC 2025，AI深度整合iOS,product,5,manual,AI应用|AI手机|AIPC
+2025-09-22,OpenAI Orion大模型发布,llm,5,manual,人工智能|ChatGPT概念|AIGC概念|AI智能体
+2026-01-05,AI应用催化剂密集，14只AIGC概念股涨停,product,5,manual,AI应用|AI手机|AIPC
+2026-01-24,Claude 4.5 Sonnet发布,llm,4,manual,人工智能|ChatGPT概念|AIGC概念|AI智能体
+2026-03-10,Claude Opus 4.6发布，1M上下文,llm,5,manual,人工智能|ChatGPT概念|AIGC概念|AI智能体

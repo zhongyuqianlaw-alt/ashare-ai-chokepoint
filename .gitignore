@@ -1,0 +1,25 @@
+# 密钥与本地配置
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.venvs/
+
+# 运行时生成的数据（用户自行采集/生成）
+data/ai_event/stock_prices/*.csv
+data/ai_event/clean_data.csv
+data/ai_event/backtest_report.txt
+data/ai_event/recommendations_log.csv
+data/ai_event/monthly_reports/
+strategies/ai_event/logs/
+
+# 保留目录占位
+!data/ai_event/stock_prices/.gitkeep
+
+# 系统
+.DS_Store

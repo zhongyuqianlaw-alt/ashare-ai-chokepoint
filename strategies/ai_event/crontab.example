@@ -1,0 +1,31 @@
+# AI事件驱动策略 - crontab 示例
+# 安装: crontab -e 后粘贴对应条目;或 crontab <REPO_DIR>/strategies/ai_event/crontab.example
+#
+# 说明:
+# - 每个交易日 16:30 推日报 (notify) - 收盘后半小时
+# - 每月 1 日 09:00 推上月复盘 (monthly)
+# - 每季度首月 (1/4/7/10 月 1 日) 10:00 推季度复盘 (review)
+# - 周末由 cron 的 1-5 (周一至周五) 过滤;法定假日需在脚本内用 trade_calendar.py 二次判断
+#
+# 时区: 本机为 Asia/Shanghai。若 cron 默认非 CST,需在 crontab 顶部加: CRON_TZ=Asia/Shanghai
+# 日志: 重定向到 logs/ 目录便于排错
+#
+# 字段顺序: 分 时 日 月 周 命令
+
+CRON_TZ=Asia/Shanghai
+PYTHON=python3
+AI_EVENT_DIR=<REPO_DIR>/strategies/ai_event
+LOG_DIR=<REPO_DIR>/strategies/ai_event/logs
+
+# 每个交易日 16:30 推日报 (周一至周五)
+30 16 * * 1-5 $PYTHON $AI_EVENT_DIR/main.py notify >> $LOG_DIR/notify.log 2>&1
+
+# 每月 1 日 09:00 推上月复盘
+0 9 1 * * $PYTHON $AI_EVENT_DIR/main.py monthly >> $LOG_DIR/monthly.log 2>&1
+
+# 每季度首月 (1/4/7/10) 1 日 10:00 推季度复盘
+0 10 1 1,4,7,10 * $PYTHON $AI_EVENT_DIR/main.py review >> $LOG_DIR/review.log 2>&1
+
+# 可选: 每周日 20:00 重新采集板块数据 + 重建数据集
+# 0 20 * * 0 $PYTHON $AI_EVENT_DIR/main.py collect >> $LOG_DIR/collect.log 2>&1
+# 30 20 * * 0 $PYTHON $AI_EVENT_DIR/main.py build >> $LOG_DIR/build.log 2>&1
